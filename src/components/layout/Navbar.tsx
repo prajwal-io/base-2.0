@@ -18,7 +18,7 @@ const NAV_ITEMS: (LiquidNavItem & { href: string })[] = [
   { label: "Community Reviews", href: "/reviews", icon: <MessageSquareQuote aria-hidden="true" />, fx: "none" },
   { label: "Contact Us", href: "/contact", icon: <Mail aria-hidden="true" />, fx: "none" },
 ];
-const DESKTOP_NAV_ITEMS: LiquidNavItem[] = NAV_ITEMS.map(({ label, href }) => ({ label, href }));
+const DESKTOP_NAV_ITEMS: LiquidNavItem[] = NAV_ITEMS.map(({ label, href, icon }) => ({ label, href, icon }));
 
 const subscribeToMobileLayout = (onChange: () => void) => {
   const query = window.matchMedia("(max-width: 1023px)");

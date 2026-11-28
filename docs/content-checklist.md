@@ -40,6 +40,7 @@ All factual community details must derive from verified source PDFs or be marked
   - Goutham Sai
   - Guruvani Binneth — site owner confirmed the review is genuine and approved for publication on Nov 25, 2026.
   - Hasini
+  - Karan
   - Lohith Sai
   - Sachin Agarwal
   - Spandhana Chowdhary

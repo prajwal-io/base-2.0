@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, Users } from "lucide-react";
+import { rememberFailedPhoto } from "@/lib/failed-photos";
 
 export type ArchiveEvent = {
   edition: string;
@@ -291,6 +292,7 @@ const EAF_STYLES = `
 .eaf-folder-link { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 6px; margin: 9px 4px 0 0; border: 1px solid rgba(52,41,31,.26); border-radius: 999px; color: #5b4332; font-size: 11px; font-weight: 700; text-decoration: none; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease; }
 .eaf-folder-link:hover { border-color: #ef4b13; background: #ef4b13; color: #111215; }
 .eaf-folder-reveal { position: relative; z-index: 2; margin: 4px 6px -10px 4px; }
+.eaf-folder[data-open="false"] .eaf-folder-reveal { aspect-ratio: 4 / 3; }
 .eaf-folder-reveal[data-open="true"] { margin-bottom: 7px; }
 .eaf-folder-reveal-label { display: block; padding: 7px 2px 0; color: #5b4332; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-align: center; }
 
@@ -306,6 +308,10 @@ const EAF_STYLES = `
   .eaf-inner {
     grid-template-columns: 1fr;
     gap: 36px;
+  }
+
+  .eaf-folder[data-open="false"][data-preview="false"] .eaf-folder-reveal {
+    display: none;
   }
 
   .eaf-copy {
@@ -355,10 +361,12 @@ const EAF_STYLES = `
 
 export default function EventArchiveFolders({ events, archiveHref }: EventArchiveProps) {
   const reduceMotion = useReducedMotion();
+  const archiveRef = useRef<HTMLElement>(null);
+  const archiveInView = useInView(archiveRef, { once: true, amount: 0.12 });
   const [{ page, direction }, setDeck] = useState({ page: 0, direction: 1 });
   const [openFolder, setOpenFolder] = useState<string | null>(null);
   const [previewFolder, setPreviewFolder] = useState<string | null>(null);
-  const [failedPhoto, setFailedPhoto] = useState<string | null>(null);
+  const [failedPhotos, setFailedPhotos] = useState<ReadonlySet<string>>(() => new Set());
   const openPhotoRef = useRef<HTMLDivElement>(null);
 
   const totalPages = Math.max(1, Math.ceil(events.length / PAGE_SIZE));
@@ -384,7 +392,7 @@ export default function EventArchiveFolders({ events, archiveHref }: EventArchiv
     });
 
   return (
-    <section id="event-archive" className="eaf-section" aria-labelledby="archive-title">
+    <section ref={archiveRef} id="event-archive" className="eaf-section" aria-labelledby="archive-title">
       <style>{EAF_STYLES}</style>
 
       <div className="eaf-inner">
@@ -463,16 +471,17 @@ export default function EventArchiveFolders({ events, archiveHref }: EventArchiv
               animate={reduceMotion ? undefined : "visible"}
               exit={reduceMotion ? undefined : "exit"}
             >
-              {visibleEvents.map((event) => {
+              {visibleEvents.map((event, index) => {
                 const isOpen = openFolder === event.href;
                 const isPreview = previewFolder === event.href && !isOpen;
-                const showPhoto = isOpen || isPreview;
+                const showPhoto = isOpen || isPreview || (archiveInView && Boolean(event.image));
                 const photoId = `archive-photo-${event.editionNumber ?? event.edition.replace(/\W+/g, "-")}`;
 
                 return (
                   <article
                     key={event.href}
                     className="eaf-folder"
+                    data-open={isOpen}
                     data-preview={isPreview}
                     onPointerEnter={(pointerEvent) => {
                       if (pointerEvent.pointerType !== "touch") setPreviewFolder(event.href);
@@ -491,26 +500,26 @@ export default function EventArchiveFolders({ events, archiveHref }: EventArchiv
                             initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.94, rotate: -1.5 }}
                             animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
                             exit={reduceMotion ? undefined : { opacity: 0, y: 14, scale: 0.97 }}
-                            transition={{ duration: reduceMotion ? 0 : 0.34, ease: EDITORIAL_EASE }}
+                            transition={{ duration: reduceMotion ? 0 : 0.34, delay: reduceMotion ? 0 : index * 0.08, ease: EDITORIAL_EASE }}
                           >
-                            {event.image && failedPhoto !== event.href ? (
+                            {event.image && !failedPhotos.has(event.href) ? (
                               <Image
                                 src={event.image}
                                 alt={`${event.edition} event photo`}
                                 fill
                                 sizes="(max-width: 680px) 88vw, (max-width: 980px) 38vw, 22vw"
                                 quality={95}
-                                onError={() => setFailedPhoto(event.href)}
+                                onError={() => setFailedPhotos((current) => rememberFailedPhoto(current, event.href))}
                               />
                             ) : (
                               <span className="eaf-folder-photo-fallback">
-                                {failedPhoto === event.href ? "Photo unavailable" : event.venue ?? "Photo unavailable"}
+                                {failedPhotos.has(event.href) ? "Photo unavailable" : event.venue ?? "Photo unavailable"}
                               </span>
                             )}
                           </motion.div>
                         )}
                       </AnimatePresence>
-                      {showPhoto && <span className="eaf-folder-reveal-label" aria-hidden={isPreview} aria-live={isOpen ? "polite" : undefined}>{event.edition} · event photo</span>}
+                      {(isOpen || isPreview) && <span className="eaf-folder-reveal-label" aria-hidden={isPreview} aria-live={isOpen ? "polite" : undefined}>{event.edition} · event photo</span>}
                     </div>
                     <button
                       type="button"
@@ -537,7 +546,9 @@ export default function EventArchiveFolders({ events, archiveHref }: EventArchiv
                             {typeof event.speakerCount === "number" && <span className="eaf-folder-foot-row"><Users className="size-3 shrink-0" aria-hidden="true" /><span>{event.speakerCount} {event.speakerCount === 1 ? "Speaker" : "Speakers"}</span></span>}
                           </span>
                         </span>
-                        <span className="eaf-folder-pull">{isOpen ? "Tuck photo away" : "Open folder to see photo"}</span>
+                        <span className="eaf-folder-pull">
+                          {isOpen ? "Tuck photo away" : "Open folder to explore"}
+                        </span>
                       </span>
                     </button>
                     <Link className="eaf-folder-link" href={event.href}>View edition details <ArrowUpRight className="size-3.5" aria-hidden="true" /></Link>

@@ -115,7 +115,7 @@ export function Navbar({ introPhase = "complete" }: { introPhase?: "loading" | "
       ref={headerRef}
       className="sticky top-0 z-50 w-full pt-3 pb-2 px-4 sm:px-6 lg:px-8 pointer-events-none"
     >
-      <div className="relative mx-auto grid min-h-[54px] max-w-7xl grid-cols-[auto_minmax(0,1fr)] items-center pointer-events-auto min-[1024px]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+      <div className="relative mx-auto grid min-h-[54px] max-w-7xl grid-cols-[auto_minmax(0,1fr)] items-center pointer-events-auto min-[1024px]:grid-cols-[minmax(0,1fr)_auto_minmax(max-content,1fr)] min-[1024px]:gap-x-3">
         {/* Mobile-only logo pill (on desktop the logo lives inside the nav pill) */}
         <Link
           href="/"

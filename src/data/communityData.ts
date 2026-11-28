@@ -164,6 +164,24 @@ I'm truly grateful for the experiences, opportunities, and friendships I've gain
     role: "Staff Software Engineer at Blue Yonder",
     avatar: "/images/sachin-agarwal.png",
   },
+  {
+    slug: "karan",
+    quote: "Founders Investors Connect by Back to Base was an inspiring blend of real-world startup insights, meaningful networking, and fresh perspectives.",
+    longReview: `Attending Founders Investors Connect, organized by the Back to Base community, was truly a valuable and enriching experience.
+
+What made this event special was the opportunity to be in a room filled with passionate founders, investors, entrepreneurs, and people who are genuinely working towards building something meaningful.
+
+It was a great learning experience to listen to different perspectives, understand how founders approach challenges, and get a glimpse into the startup ecosystem. Beyond the conversations and networking, it also gave me a chance to step outside my usual environment, meet new people, exchange ideas, and gain insights that go beyond what we learn in classrooms.
+
+As someone who is exploring the world of technology, innovation, and entrepreneurship, experiences like these are important because they help broaden our thinking and give us a better understanding of what's happening in the real world.
+
+A big thanks to the Back to Base community for organizing such a wonderful event and bringing together people with different ideas, experiences, and ambitions.
+
+An experience filled with learning, meaningful conversations, and new perspectives. Looking forward to being part of more such events!`,
+    author: "Karan",
+    role: "Community member",
+    avatar: "/images/karan.png",
+  },
 ] as const;
 
 export const FAQS = [
@@ -189,7 +207,7 @@ export const FAQS = [
     question: "How can I get involved or volunteer?",
     category: "Getting involved",
     answer:
-      "You can get involved by attending an upcoming edition, joining our WhatsApp/Discord community groups, applying as an organizing volunteer, or proposing a lightning talk.",
+      "You can get involved by attending an upcoming edition, joining our WhatsApp community, applying as an organizing volunteer, or proposing a lightning talk.",
   },
 ];
 

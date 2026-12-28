@@ -442,17 +442,22 @@ export default function EventArchiveFolders({ events, archiveHref }: EventArchiv
 
           {totalPages > 1 && (
             <div className="eaf-pages" role="group" aria-label="Archive deck pages">
-              {Array.from({ length: totalPages }).map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  aria-pressed={safePage === idx}
-                  aria-label={`View archive set ${idx + 1} of ${totalPages}`}
-                  data-active={safePage === idx ? "true" : "false"}
-                  className="eaf-page-button"
-                  onClick={() => selectPage(idx)}
-                >{String(idx + 1).padStart(2, "0")}</button>
-              ))}
+              {Array.from({ length: totalPages }, (_, idx) => {
+                const pageLabel = String(idx + 1).padStart(2, "0");
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    aria-pressed={safePage === idx}
+                    aria-label={`View archive set ${pageLabel} of ${totalPages}`}
+                    data-active={safePage === idx ? "true" : "false"}
+                    className="eaf-page-button"
+                    onClick={() => selectPage(idx)}
+                  >
+                    {pageLabel}
+                  </button>
+                );
+              })}
               <span className="eaf-page-label" aria-live="polite">
                 {safePage * PAGE_SIZE + 1}–{Math.min((safePage + 1) * PAGE_SIZE, events.length)} of{" "}
                 {events.length}

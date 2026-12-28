@@ -2,9 +2,6 @@
 
 import { useId } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import Image from "next/image";
-import Link from "next/link";
-import { getEditionPhoto } from "@/data/editionPhotos";
 
 export const HERO_DIRECTIONS = [
   { id: "daylight", name: "Window light" },
@@ -171,10 +168,7 @@ export function HeroBackground({ variant }: { variant: HeroDirection }) {
     );
   }
 
-  const photo = variant === "fold" ? getEditionPhoto("07") : undefined;
-
   return (
-    <>
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 mx-auto max-w-[1600px] overflow-hidden">
       {(["left", "right"] as const).map((side) => {
         const left = side === "left";
@@ -195,15 +189,5 @@ export function HeroBackground({ variant }: { variant: HeroDirection }) {
         );
       })}
     </div>
-    {photo && (
-      <Link
-        href="/editions/07"
-        className="absolute right-[5%] top-[36%] z-20 hidden w-36 rotate-3 rounded-sm border border-border-strong bg-white p-2 pb-3 shadow-card transition-transform hover:rotate-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange motion-reduce:transition-none min-[1440px]:block min-[1600px]:w-40"
-      >
-        <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="144px" className="aspect-[4/3] w-full object-cover" />
-        <span className="mt-2 block text-center text-[10px] font-bold uppercase tracking-[0.14em] text-charcoal-700">From Edition 07</span>
-      </Link>
-    )}
-    </>
   );
 }

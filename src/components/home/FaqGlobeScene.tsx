@@ -27,19 +27,20 @@ export function FaqGlobeScene() {
   useEffect(() => {
     if (!inView || reducedMotion) return;
     let frame = 0;
-    let start = 0;
+    let start: number | null = null;
     let previous = 0;
     function tick(time: number) {
-      if (!start) start = previous = time;
+      if (start === null) start = previous = time;
+      if (time - start >= 4000) return;
       if (time - previous >= 1000 / 24) {
-        const elapsed = Math.min(time - previous, 100, 4000 - (previous - start));
+        const elapsed = Math.min(time - previous, 100);
         angleRef.current = (angleRef.current + elapsed * 0.018) % 360;
-        previous += elapsed;
+        previous = time;
         const globe = projectGlobe(angleRef.current);
         landRef.current?.setAttribute("d", globe.land);
         gridRef.current?.setAttribute("d", globe.grid);
       }
-      if (previous - start < 4000) frame = requestAnimationFrame(tick);
+      frame = requestAnimationFrame(tick);
     }
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);

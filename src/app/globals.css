@@ -162,6 +162,60 @@ img:is([src*="/editions/08/photo.png"], [src*="%2Feditions%2F08%2Fphoto.png" i])
     width: 100%;
     height: auto;
   }
+
+  .contact-artwork-figure { position: relative; }
+  .contact-artwork-sparks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    fill: #d97706;
+    stroke: #d97706;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .contact-artwork-sparks path:last-child { fill: none; }
+  .contact-motion-toggle {
+    display: block;
+    margin: 4px auto 0;
+    padding: 6px 8px;
+    color: #76533e;
+    font-size: 11px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@keyframes contact-artwork-arrive {
+  from { opacity: .65; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes contact-artwork-drift {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-3px) rotate(-.35deg); }
+}
+@keyframes contact-sparks {
+  0%, 100% { opacity: .45; }
+  50% { opacity: .95; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-artwork-wrap[data-visible="true"] .contact-artwork-figure {
+    animation: contact-artwork-arrive 550ms ease-out both;
+  }
+  .contact-artwork-wrap[data-visible="true"] .contact-artwork {
+    animation: contact-artwork-drift 5s 550ms ease-in-out infinite;
+  }
+  .contact-artwork-wrap[data-visible="true"] .contact-artwork-sparks {
+    animation: contact-sparks 3.4s ease-in-out infinite;
+  }
+  .contact-artwork-wrap[data-paused="true"] :is(.contact-artwork-figure, .contact-artwork, .contact-artwork-sparks) {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-motion-toggle { display: none; }
 }
 
 @layer base {

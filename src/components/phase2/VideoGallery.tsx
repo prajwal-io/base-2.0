@@ -25,7 +25,7 @@ export function VideoGallery() {
   const [filter, setFilter] = useState<VideoFilter>("All videos");
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const featuredHeading = useRef<HTMLHeadingElement>(null);
+  const playButton = useRef<HTMLButtonElement>(null);
   const videos = BACKTOBASE_VIDEOS.filter((video) => filter === "All videos" || (filter === "Event films" ? video.kind === "Event film" : video.kind === "Community review"));
   const featured = videos.find(({ id }) => id === selectedId) ?? videos[0];
 
@@ -34,8 +34,8 @@ export function VideoGallery() {
     setPlayingId(null);
     if (window.matchMedia("(max-width: 1023px)").matches) {
       requestAnimationFrame(() => {
-        featuredHeading.current?.focus({ preventScroll: true });
-        featuredHeading.current?.scrollIntoView({
+        playButton.current?.focus({ preventScroll: true });
+        playButton.current?.scrollIntoView({
           block: "start",
           behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
         });
@@ -59,14 +59,14 @@ export function VideoGallery() {
           /> : <>
             <FeaturedVideoPoster key={featured.id} id={featured.id} />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/10 to-transparent" />
-            <button type="button" onClick={() => setPlayingId(featured.id)} aria-label={`Play ${featured.title}`} className="group absolute inset-0 grid place-items-center text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-amber">
+            <button ref={playButton} type="button" onClick={() => setPlayingId(featured.id)} aria-label={`Play ${featured.title}`} className="group absolute inset-0 grid scroll-mt-24 place-items-center text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-amber">
               <span className="grid size-16 place-items-center rounded-full border border-white/45 bg-charcoal-950/55 backdrop-blur-sm transition-transform duration-200 group-hover:scale-105"><CirclePlay aria-hidden="true" className="size-9" /></span>
             </button>
             <p className="absolute bottom-5 left-5 right-5 text-xs font-bold uppercase tracking-[.16em] text-white/85">Edition {featured.edition} <span className="mx-2 text-brand-amber">/</span> {featured.kind}</p>
           </>}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-4 p-5 text-white sm:p-7">
-          <div><p className="text-xs font-bold uppercase tracking-[.16em] text-brand-amber">Featured from the archive</p><h2 ref={featuredHeading} tabIndex={-1} className="mt-2 scroll-mt-24 font-display text-2xl font-bold sm:text-3xl">{featured.title}</h2></div>
+          <div><p className="text-xs font-bold uppercase tracking-[.16em] text-brand-amber">Featured from the archive</p><h2 className="mt-2 font-display text-2xl font-bold sm:text-3xl">{featured.title}</h2></div>
           <a href={`https://youtu.be/${featured.id}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/25 px-4 text-sm font-semibold transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber">Watch on YouTube <ExternalLink aria-hidden="true" className="size-4" /></a>
         </div>
       </div>

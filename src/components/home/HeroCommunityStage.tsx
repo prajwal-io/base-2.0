@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { useRef } from "react";
+import { ArrowUpRight, Check, Plus } from "lucide-react";
+import { useRef, useState, type ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { backtoBaseCrewArtwork as artwork } from "@/data/crewArtwork";
 import { HyderabadSkyline } from "./HyderabadSkyline";
@@ -33,7 +33,7 @@ function CrewScene({ scene, brandedLaptop = false }: { scene: Scene; brandedLapt
       {brandedLaptop && (
         <g transform="matrix(1 -.08 -.24 1 1133 363)">
           <rect width="75" height="53" rx="7" fill="#f8efe2" stroke="#e2cdb4" strokeWidth="2" />
-          <image href="/images/backtobase-logo-full-transparent.png" x="4" y="18" width="67" height="15" preserveAspectRatio="xMidYMid meet" />
+          <image href="/images/backtobase-logo-small.webp" x="4" y="18" width="67" height="15" preserveAspectRatio="xMidYMid meet" />
         </g>
       )}
     </svg>
@@ -62,7 +62,7 @@ export function HeroCommunityStage({ variant }: { variant: CommunityStage }) {
           className="col-start-2 row-start-1 pb-1"
           initial={reduced ? false : { opacity: 0.7, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: reduced ? 0 : 0.34, delay: reduced ? 0 : 0.12, ease: EASE }}
+          transition={{ duration: reduced ? 0 : 0.34, delay: reduced ? 0 : 1.25, ease: EASE }}
         >
           <Link
             href="/community"
@@ -99,7 +99,7 @@ export function HeroCommunityStage({ variant }: { variant: CommunityStage }) {
                 className="-mt-1 size-2 rounded-full bg-brand-orange"
                 initial={reduced ? false : { opacity: 0.4, scale: 0.65 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: reduced ? 0 : 0.2, delay: reduced ? 0 : 0.12 + index * 0.12 }}
+                transition={{ duration: reduced ? 0 : 0.2, delay: reduced ? 0 : 1.25 + index * 0.12 }}
               />
             </div>
             <span className="mt-3 px-2 text-xs font-semibold text-charcoal-800 sm:text-sm">{label}</span>
@@ -112,31 +112,45 @@ export function HeroCommunityStage({ variant }: { variant: CommunityStage }) {
   return <TakeTheFloor reduced={Boolean(reduced)} />;
 }
 
+function HeroCharacter({ label, children }: { label: string; children: ReactNode }) {
+  const [highlighted, setHighlighted] = useState(false);
+  return (
+    <button type="button" aria-label={`Highlight the ${label}`} aria-pressed={highlighted} onClick={() => setHighlighted((value) => !value)}
+      className="hero-character relative h-full min-w-0 rounded-lg aria-pressed:[&>svg]:drop-shadow-[0_0_6px_#ea580c66] focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-orange">
+      {children}
+      <span aria-hidden="true" className={`absolute left-1/2 top-full mt-2 hidden -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border px-3 py-1 text-xs font-semibold sm:inline-flex ${highlighted ? "border-brand-orange bg-brand-orange/10 text-brand-orange-ink" : "border-[#c88866]/55 bg-[#faf4eb] text-[#793822]"}`}>
+        The {label[0].toUpperCase() + label.slice(1)}
+        {highlighted ? <Check className="size-3" /> : <Plus className="size-3" />}
+      </span>
+    </button>
+  );
+}
+
 function TakeTheFloor({ reduced }: { reduced: boolean }) {
   const stageRef = useRef<HTMLElement>(null);
   const inView = useInView(stageRef);
 
   return (
     <figure ref={stageRef} data-in-view={inView} className="hero-crew-stage relative mx-auto mt-3 w-full max-w-5xl px-3 sm:mt-5 sm:px-8">
-      <div aria-hidden="true" className="relative isolate px-1 sm:px-4">
+      <div className="relative isolate px-1 sm:px-4">
         <HyderabadSkyline />
         <motion.div
           className="absolute inset-x-[12%] inset-y-0 -z-10 origin-bottom bg-[radial-gradient(ellipse_at_bottom,#efbf86_0%,#f6e2c5_32%,transparent_71%)]"
           initial={reduced ? false : { opacity: 0.42, scaleX: 0.82 }}
           animate={{ opacity: 0.58, scaleX: 1 }}
-          transition={{ duration: reduced ? 0 : 0.42, delay: reduced ? 0 : 0.08, ease: EASE }}
+          transition={{ duration: reduced ? 0 : 0.42, delay: reduced ? 0 : 1.15, ease: EASE }}
         />
 
         <div className="relative z-10 mx-auto grid w-[min(74%,48rem)] grid-cols-[1fr_1.3fr_1fr] items-end border-b border-[#956040]/30">
           <motion.div
             className="relative flex h-[clamp(7.5rem,29vw,10rem)] min-w-0 justify-center sm:h-52 lg:h-[17rem]"
-            initial={reduced ? false : { y: 6 }}
-            animate={{ y: 0 }}
-            transition={{ duration: reduced ? 0 : 0.36, delay: reduced ? 0 : 0.04, ease: EASE }}
+            initial={reduced ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduced ? 0 : 0.36, delay: reduced ? 0 : 1.05, ease: EASE }}
           >
-            <div className="h-full min-w-0">
+            <HeroCharacter label="connector">
               <CrewScene scene="founder" />
-            </div>
+            </HeroCharacter>
           </motion.div>
 
           <div className="relative flex h-[clamp(11.5rem,46vw,15rem)] min-w-0 justify-center sm:h-[18rem] lg:h-[23rem]">
@@ -148,38 +162,39 @@ function TakeTheFloor({ reduced }: { reduced: boolean }) {
             />
             <motion.div
               className="relative h-full min-w-0"
-              initial={reduced ? false : { y: 8 }}
-              animate={{ y: 0 }}
-              transition={{ duration: reduced ? 0 : 0.38, delay: reduced ? 0 : 0.08, ease: EASE }}
+              initial={reduced ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduced ? 0 : 0.38, delay: reduced ? 0 : 1.15, ease: EASE }}
             >
-              <div className="h-full min-w-0">
+              <HeroCharacter label="builder">
                 <CrewScene scene="builder" brandedLaptop />
-              </div>
+              </HeroCharacter>
             </motion.div>
           </div>
 
           <motion.div
             className="flex h-[clamp(8.5rem,33vw,11rem)] min-w-0 justify-center sm:h-56 lg:h-[17.5rem]"
             initial={reduced ? false : { y: 6 }}
-            animate={{ y: 0 }}
-            transition={{ duration: reduced ? 0 : 0.36, delay: reduced ? 0 : 0.12, ease: EASE }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduced ? 0 : 0.36, delay: reduced ? 0 : 1.25, ease: EASE }}
           >
             <div className="relative h-full min-w-0">
-              <CrewScene scene="creator" />
+              <HeroCharacter label="creator"><CrewScene scene="creator" /></HeroCharacter>
               <span
-                className="hero-crew-star absolute right-[12%] top-[13%] size-3 bg-[#fff5da] [--crew-delay:-0.8s] [clip-path:polygon(50%_0,62%_37%,100%_50%,62%_63%,50%_100%,38%_63%,0_50%,38%_37%)]"
+                className="hero-crew-star pointer-events-none absolute right-[12%] top-[13%] size-3 bg-[#fff5da] [--crew-delay:-0.8s] [clip-path:polygon(50%_0,62%_37%,100%_50%,62%_63%,50%_100%,38%_63%,0_50%,38%_37%)]"
               />
               <span
-                className="hero-crew-star absolute right-[27%] top-[7%] size-2 bg-[#fff5da] [--crew-delay:-2.7s] [clip-path:polygon(50%_0,62%_37%,100%_50%,62%_63%,50%_100%,38%_63%,0_50%,38%_37%)]"
+                className="hero-crew-star pointer-events-none absolute right-[27%] top-[7%] size-2 bg-[#fff5da] [--crew-delay:-2.7s] [clip-path:polygon(50%_0,62%_37%,100%_50%,62%_63%,50%_100%,38%_63%,0_50%,38%_37%)]"
               />
             </div>
           </motion.div>
         </div>
       </div>
 
-      <figcaption className="mt-4 text-center">
+      <figcaption className="mt-4 text-center sm:mt-12">
+        <span className="block text-xs text-charcoal-700 sm:hidden">Select a character to highlight</span>
         <Link
-          href="/events#edition-05"
+          href="/editions/05"
           className="inline-flex min-h-11 items-center gap-2 rounded text-sm font-semibold text-[#843918] hover:text-brand-orange-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           <span className="relative">

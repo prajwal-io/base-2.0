@@ -30,7 +30,7 @@ export default function EventsPage() {
               </span>
               <div className="h-[1px] w-12 bg-charcoal-300" />
             </div>
-            <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-charcoal-950 mb-4">
+            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-charcoal-950 mb-4">
               {EDITION_COUNT} Editions.
               <br />
               <span className="text-brand-amber-ink">Hyderabad Tech &amp; Careers.</span>

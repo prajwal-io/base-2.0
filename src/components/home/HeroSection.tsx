@@ -27,6 +27,7 @@ export function HeroSection({
   rehearsal,
   communityStage,
   editionCount,
+  venueCount,
 }: {
   variant?: HeroDirection;
   crew?: HeroCrewDirection;
@@ -34,6 +35,7 @@ export function HeroSection({
   rehearsal?: ReactNode;
   communityStage?: ReactNode;
   editionCount: number;
+  venueCount?: number;
 }) {
   const reduceMotion = useReducedMotion();
 
@@ -42,7 +44,7 @@ export function HeroSection({
       {!crew && !rehearsal && <HeroBackground variant={variant} />}
       <div className={rehearsal ? "mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-2 lg:px-8" : "px-4 sm:px-6 lg:px-8"}>
       {communityStage ? (
-        <Phase2HeroCopy />
+        <Phase2HeroCopy editionCount={editionCount} venueCount={venueCount} />
       ) : (
         <div className="relative mx-auto flex max-w-4xl flex-col items-center text-center">
         <motion.div

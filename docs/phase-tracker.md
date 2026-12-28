@@ -10,5 +10,5 @@
 | **Phase 6** | Add interactions & animations | 🟢 Completed | Active navigation, keyboard-operable folder deck, FAQ accordion, reduced-motion support | Highlight video remains marked "Coming Soon" until a source is supplied |
 | **Phase 7** | Event archive & supporting pages | 🟢 Completed | `/events`, `/about`, `/community`, `/join` | Full PDF data |
 | **Phase 8** | Verified content & working links | 🟢 Completed | 9 verified editions, all speakers, venues, zero broken routes | 100% verified |
-| **Phase 9** | Run tests & visual QA | 🟡 Partially completed | Lint, typecheck, tests, production build, and HTTP route checks pass | Browser visual and keyboard QA not performed |
-| **Phase 10** | Local dev server presentation & Vercel readiness | 🟡 Ready for local inspection | Start the dev server with `pnpm dev` | Deployment readiness not verified during this review |
+| **Phase 9** | Run tests & visual QA | 🟢 Completed | Lint, typecheck, tests, production build, HTTP smoke checks, Chrome and Edge mobile checks | Reduced motion and simulated mobile throttling checked locally |
+| **Phase 10** | Local server presentation & Vercel readiness | 🟢 Build verified | Production server and CI workflow configured | Live deployment and external service credentials require verification in the hosting environment |

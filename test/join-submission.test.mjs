@@ -28,6 +28,7 @@ test("valid applications prepare email drafts without claiming delivery", async 
 test("invalid data, honeypot entries, and rate-limited requests do not prepare a draft", async () => {
   const submit = createJoinSubmission(async () => false);
   assert.equal((await submit({ status: "idle" }, makeForm({ email: "bad" }), "203.0.113.8")).status, "error");
+  assert.equal((await submit({ status: "idle" }, makeForm({ email: "a@example.com,evil" }), "203.0.113.8")).status, "error");
   assert.equal((await submit({ status: "idle" }, makeForm({ website: "bot" }), "203.0.113.8")).status, "error");
   assert.equal((await submit({ status: "idle" }, makeForm(), "203.0.113.8")).status, "error");
 });

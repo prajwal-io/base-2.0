@@ -2,6 +2,9 @@
 
 import { useId } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
+import { getEditionPhoto } from "@/data/editionPhotos";
 
 export const HERO_DIRECTIONS = [
   { id: "daylight", name: "Window light" },
@@ -168,7 +171,10 @@ export function HeroBackground({ variant }: { variant: HeroDirection }) {
     );
   }
 
+  const photo = variant === "fold" ? getEditionPhoto("07") : undefined;
+
   return (
+    <>
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 mx-auto max-w-[1600px] overflow-hidden">
       {(["left", "right"] as const).map((side) => {
         const left = side === "left";
@@ -176,7 +182,7 @@ export function HeroBackground({ variant }: { variant: HeroDirection }) {
           <svg
             key={side}
             viewBox="0 0 370 500"
-            className={`absolute top-1/2 w-40 -translate-y-1/2 opacity-55 sm:w-[22%] sm:opacity-100 lg:w-[24%] xl:w-[28%] ${left ? "-left-20 sm:left-0" : "-right-20 -scale-x-100 sm:right-0"}`}
+            className={`absolute top-1/2 w-36 -translate-y-1/2 opacity-45 sm:w-[19%] sm:opacity-65 lg:w-[18%] xl:w-[16%] ${left ? "-left-20 sm:left-0" : "-right-20 -scale-x-100 sm:right-0"}`}
             focusable="false"
           >
             <defs>
@@ -189,5 +195,15 @@ export function HeroBackground({ variant }: { variant: HeroDirection }) {
         );
       })}
     </div>
+    {photo && (
+      <Link
+        href="/editions/07"
+        className="absolute right-[5%] top-[36%] z-20 hidden w-36 rotate-3 rounded-sm border border-border-strong bg-white p-2 pb-3 shadow-card transition-transform hover:rotate-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange motion-reduce:transition-none min-[1440px]:block min-[1600px]:w-40"
+      >
+        <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="144px" className="aspect-[4/3] w-full object-cover" />
+        <span className="mt-2 block text-center text-[10px] font-bold uppercase tracking-[0.14em] text-charcoal-700">From Edition 07</span>
+      </Link>
+    )}
+    </>
   );
 }

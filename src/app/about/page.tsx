@@ -34,7 +34,7 @@ export default function AboutPage() {
               </span>
               <div className="h-[1px] w-12 bg-charcoal-300" />
             </div>
-            <h1 className="font-display font-black text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-charcoal-950 mb-4">
+            <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-charcoal-950 mb-4">
               More Than An Event.<br />
               <span className="text-brand-cyan">A Movement.</span>
             </h1>
@@ -46,7 +46,7 @@ export default function AboutPage() {
           <section aria-labelledby="purpose-title" className="mb-16">
             <div className="mb-6 max-w-3xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-orange-ink">Our purpose</p>
-              <h2 id="purpose-title" className="mt-2 font-display text-2xl font-black uppercase tracking-tight text-charcoal-950 sm:text-3xl">From learning to building, together.</h2>
+              <h2 id="purpose-title" className="mt-2 font-display text-2xl font-extrabold uppercase tracking-tight text-charcoal-950 sm:text-3xl">From learning to building, together.</h2>
             </div>
             <div className="grid gap-4 md:grid-cols-3">
               {[
@@ -100,7 +100,7 @@ export default function AboutPage() {
             <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-orange-ink">A journey built one edition at a time</p>
-                <h2 id="milestones-title" className="mt-2 font-display text-2xl font-black uppercase tracking-tight text-charcoal-950 sm:text-3xl">Moments that shaped the movement</h2>
+                <h2 id="milestones-title" className="mt-2 font-display text-2xl font-extrabold uppercase tracking-tight text-charcoal-950 sm:text-3xl">Moments that shaped the movement</h2>
               </div>
               <Link href="/editions" className="inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-charcoal-800 underline decoration-brand-orange/50 underline-offset-4 hover:text-brand-orange-ink sm:self-auto">
                 Browse all editions <ArrowRight aria-hidden="true" className="size-4" />
@@ -139,7 +139,7 @@ export default function AboutPage() {
                 <span className="text-xs font-bold uppercase tracking-[0.2em] text-brand-amber mb-2">
                   Why BacktoBase began
                 </span>
-                <h2 className="font-display font-black text-3xl sm:text-4xl text-white uppercase tracking-tight mb-4">
+                <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-white uppercase tracking-tight mb-4">
                   {FOUNDER_PROFILE.name}
                 </h2>
                 <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
@@ -161,7 +161,7 @@ export default function AboutPage() {
           <section aria-labelledby="people-title" className="mb-16 rounded-3xl border border-border-subtle bg-white p-6 shadow-card sm:p-9">
             <div className="mb-5 max-w-2xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-orange-ink">People who make it happen</p>
-              <h2 id="people-title" className="mt-2 font-display text-2xl font-black uppercase tracking-tight text-charcoal-950 sm:text-3xl">A founder, a team, a wider community.</h2>
+              <h2 id="people-title" className="mt-2 font-display text-2xl font-extrabold uppercase tracking-tight text-charcoal-950 sm:text-3xl">A founder, a team, a wider community.</h2>
               <p className="mt-2 text-sm leading-relaxed text-charcoal-700">BacktoBase is founded by {FOUNDER_PROFILE.name} and shaped by the people who show up, share their work and help each edition happen.</p>
             </div>
             <ul className="flex flex-wrap gap-2" aria-label="BacktoBase team and community contributors">
@@ -172,7 +172,7 @@ export default function AboutPage() {
           <section aria-labelledby="ecosystem-title" className="mb-12 grid gap-7 rounded-3xl bg-canvas-subtle p-6 sm:p-9 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-orange-ink">One community, many journeys</p>
-              <h2 id="ecosystem-title" className="mt-2 font-display text-2xl font-black uppercase tracking-tight text-charcoal-950 sm:text-3xl">Everyone has a place.</h2>
+              <h2 id="ecosystem-title" className="mt-2 font-display text-2xl font-extrabold uppercase tracking-tight text-charcoal-950 sm:text-3xl">Everyone has a place.</h2>
             </div>
             <div>
               <p className="text-sm leading-relaxed text-charcoal-700">Students, professionals, mentors, entrepreneurs, developers, creators, institutions and companies can all take part. Meet people, join a conversation, share an idea, mentor someone or help bring a gathering to life.</p>

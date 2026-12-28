@@ -25,7 +25,7 @@ export default function ConnectPage() {
           <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-orange-ink">One community. Different journeys.</p>
-              <h1 className="mt-3 max-w-2xl font-display text-4xl font-black uppercase leading-[0.95] tracking-tight text-charcoal-950 sm:text-5xl lg:text-6xl">Everyone has a place at BacktoBase.</h1>
+              <h1 className="mt-3 max-w-2xl font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-charcoal-950 sm:text-5xl lg:text-6xl">Everyone has a place at BacktoBase.</h1>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-charcoal-700 sm:text-lg">Whether you are a student, working professional, mentor, entrepreneur, creator or someone who simply wants to connect and grow, you belong here.</p>
               <div className="relative mt-7 overflow-hidden rounded-2xl border border-border-subtle shadow-photo">
                 <Image src="/images/community-panoramic.jpg" alt="BacktoBase members gathered together" width={1024} height={229} sizes="(max-width: 1023px) 100vw, 45vw" priority className="aspect-[2.1/1] w-full object-cover" />
@@ -48,7 +48,7 @@ export default function ConnectPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-orange-ink">Make it your own</p>
-              <h2 className="mt-2 font-display text-3xl font-black uppercase tracking-tight text-charcoal-950 sm:text-4xl">Bring what you know. Leave room to grow.</h2>
+              <h2 className="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-charcoal-950 sm:text-4xl">Bring what you know. Leave room to grow.</h2>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
@@ -72,7 +72,7 @@ export default function ConnectPage() {
           <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-orange-ink">A simple way in</p>
-              <h2 className="mt-2 font-display text-3xl font-black uppercase tracking-tight text-charcoal-950 sm:text-4xl">How the community works</h2>
+              <h2 className="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-charcoal-950 sm:text-4xl">How the community works</h2>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-charcoal-700">Start wherever you are. Join a gathering, meet people, and decide how you want to take part.</p>
               <ol className="mt-6 space-y-4">
                 {["Say hello and tell us what you are curious about.", "Join an edition or community initiative that interests you.", "Share what you know, build alongside others or help the next person feel welcome."].map((step, index) => <li key={step} className="flex gap-3 text-sm leading-relaxed text-charcoal-800"><span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-amber-light text-xs font-bold text-charcoal-950">0{index + 1}</span><span className="pt-1">{step}</span></li>)}

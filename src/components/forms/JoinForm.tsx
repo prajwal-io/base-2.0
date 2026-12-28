@@ -16,23 +16,24 @@ export default function JoinForm() {
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
   const [interests, setInterests] = useState<string[]>([]);
+  const [dirty, setDirty] = useState(false);
 
   function toggleInterest(value: string, checked: boolean) {
     setInterests((current) => checked ? [...current, value] : current.filter((interest) => interest !== value));
   }
 
   return (
-    <form action={action} className="space-y-5" aria-label="Join the BacktoBase community">
+    <form aria-busy={pending} action={action} onChange={() => setDirty(true)} onSubmit={() => setDirty(false)} className="space-y-5" aria-label="Join the BacktoBase community">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className={labelClass} htmlFor="join-name">Full name
-          <input id="join-name" name="name" autoComplete="name" required maxLength={120} className={fieldClass} value={name} onChange={(event) => setName(event.target.value)} />
+          <input disabled={pending} id="join-name" name="name" autoComplete="name" required maxLength={120} className={fieldClass} value={name} onChange={(event) => setName(event.target.value)} />
         </label>
         <label className={labelClass} htmlFor="join-email">Email address
-          <input id="join-email" name="email" type="email" autoComplete="email" required maxLength={254} className={fieldClass} value={email} onChange={(event) => setEmail(event.target.value)} />
+          <input disabled={pending} id="join-email" name="email" type="email" autoComplete="email" required maxLength={254} className={fieldClass} value={email} onChange={(event) => setEmail(event.target.value)} />
         </label>
       </div>
       <label className={labelClass} htmlFor="join-role">Profession or current role <span className="font-normal text-charcoal-600">(optional)</span>
-        <input id="join-role" name="role" maxLength={120} placeholder="Student, engineer, mentor, creator…" className={fieldClass} value={role} onChange={(event) => setRole(event.target.value)} />
+        <input disabled={pending} id="join-role" name="role" maxLength={120} placeholder="Student, engineer, mentor, creator…" className={fieldClass} value={role} onChange={(event) => setRole(event.target.value)} />
       </label>
       <fieldset>
         <legend className={labelClass}>Areas of interest <span className="font-normal text-charcoal-600">(optional)</span></legend>
@@ -45,7 +46,7 @@ export default function JoinForm() {
             ["partnerships", "Explore a partnership"],
           ].map(([value, label]) => (
             <label key={value} className="flex min-h-11 items-center gap-3 rounded-xl border border-border-subtle bg-white px-3 text-sm text-charcoal-800">
-              <input name="interests" type="checkbox" value={value} checked={interests.includes(value)} onChange={(event) => toggleInterest(value, event.target.checked)} className="size-4 accent-brand-orange" />{label}
+              <input disabled={pending} name="interests" type="checkbox" value={value} checked={interests.includes(value)} onChange={(event) => toggleInterest(value, event.target.checked)} className="size-4 accent-brand-orange" />{label}
             </label>
           ))}
         </div>
@@ -55,9 +56,10 @@ export default function JoinForm() {
         {pending ? "Preparing…" : "Join BacktoBase"}<Send aria-hidden="true" className="size-4" />
       </button>
       <p className="text-xs leading-relaxed text-charcoal-700">Your details prepare an email draft only. The site does not store your application or send it to BacktoBase; you choose whether to send it.</p>
-      <div className="text-sm text-charcoal-800">
-        {state.status === "error" && <p role="status">{state.message}</p>}
-        {state.status === "draft" && <><p role="status" className="mb-2">Your application details are ready. Copy them into your email draft before sending.</p><EmailDraftActions draftText={state.draftText} gmailUrl={state.gmailUrl} mailtoUrl={state.mailtoUrl} /></>}
+      <div aria-live="polite" className="text-sm text-charcoal-800">
+        {dirty && state.status !== "idle" && <p role="status">Details changed. Submit again to update your email draft.</p>}
+        {!dirty && state.status === "error" && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-red-900">{state.message}</p>}
+        {!dirty && !pending && state.status === "draft" && <><p role="status" className="mb-2">Your application details are ready. Copy them into your email draft before sending.</p><EmailDraftActions draftText={state.draftText} gmailUrl={state.gmailUrl} mailtoUrl={state.mailtoUrl} /></>}
       </div>
     </form>
   );

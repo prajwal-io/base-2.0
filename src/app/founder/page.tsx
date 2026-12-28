@@ -58,7 +58,7 @@ export default function FounderPage() {
                   </span>
                 </div>
 
-                <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-white leading-[0.95] mb-4">
+                <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-white leading-[0.95] mb-4">
                   {FOUNDER_PROFILE.name}
                 </h1>
 
@@ -79,7 +79,7 @@ export default function FounderPage() {
             </span>
             <h2
               id="story-heading"
-              className="font-display font-black text-2xl sm:text-3xl text-charcoal-950 uppercase tracking-tight mb-5"
+              className="font-display font-extrabold text-2xl sm:text-3xl text-charcoal-950 uppercase tracking-tight mb-5"
             >
               From the first gathering to the student stage
             </h2>
@@ -111,7 +111,7 @@ export default function FounderPage() {
                 </span>
                 <h2
                   id="credentials-heading"
-                  className="font-display font-black text-2xl sm:text-3xl text-charcoal-950 uppercase tracking-tight"
+                  className="font-display font-extrabold text-2xl sm:text-3xl text-charcoal-950 uppercase tracking-tight"
                 >
                   At a Glance
                 </h2>

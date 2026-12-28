@@ -1,3 +1,7 @@
+"use client";
+
+import { animate, useInView, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CustomVisualSlot } from "@/components/ui/CustomVisualSlot";
 
@@ -10,10 +14,19 @@ function NumberTicker({
   padTwo?: boolean;
   suffix?: string;
 }) {
-  const formatted = padTwo ? String(target).padStart(2, "0") : String(target);
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+  const reduced = useReducedMotion();
+  const [value, setValue] = useState(target);
+  useEffect(() => {
+    if (!inView || reduced) return;
+    const controls = animate(0, target, { duration: 0.8, onUpdate: (latest) => setValue(Math.round(latest)) });
+    return () => controls.stop();
+  }, [inView, reduced, target]);
+  const formatted = padTwo ? String(value).padStart(2, "0") : String(value);
 
   return (
-    <span className="font-display font-extrabold text-5xl sm:text-6xl tracking-tight text-charcoal-950 tabular-nums">
+    <span ref={ref} aria-label={String(target) + suffix} className="font-display font-extrabold text-5xl sm:text-6xl tracking-tight text-charcoal-950 tabular-nums">
       {formatted}{suffix}
     </span>
   );
@@ -23,11 +36,11 @@ export function StatsBar({ editionCount, venueCount }: { editionCount: number; v
   return (
     <section className="py-6 sm:py-8 border-y border-border-subtle bg-white/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 items-center divide-y md:divide-y-0 md:divide-x divide-border-subtle">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-y-5 items-center md:divide-x divide-border-subtle">
           {/* Stat 1: editions in the shared event catalogue */}
-          <div className="flex items-center gap-4 justify-start md:justify-center pt-2 md:pt-0">
+          <div className="flex items-center flex-col gap-2 sm:flex-row sm:gap-4 justify-center">
             <NumberTicker target={editionCount} padTwo />
-            <div className="flex flex-col">
+            <div className="flex flex-col text-center sm:text-left">
               <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-charcoal-900 leading-tight">
                 Editions
               </span>
@@ -38,9 +51,9 @@ export function StatsBar({ editionCount, venueCount }: { editionCount: number; v
           </div>
 
           {/* Stat 2: unique venue brands in the shared event catalogue */}
-          <div className="flex items-center gap-4 justify-start md:justify-center pt-4 md:pt-0 md:pl-8">
-            <NumberTicker target={venueCount} />
-            <div className="flex flex-col">
+          <div className="flex items-center flex-col gap-2 sm:flex-row sm:gap-4 justify-center border-l">
+            <NumberTicker target={venueCount} padTwo />
+            <div className="flex flex-col text-center sm:text-left">
               <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-charcoal-900 leading-tight">
                 Host Venues
               </span>
@@ -53,7 +66,7 @@ export function StatsBar({ editionCount, venueCount }: { editionCount: number; v
           {/* Stat 3: Founder (preserved untouched per lock) */}
           <Link
             href="/founder"
-            className="flex items-center gap-4 justify-start md:justify-center pt-4 md:pt-0 md:pl-8 group"
+            className="col-span-2 md:col-span-1 flex items-center gap-4 justify-center border-t md:border-t-0 pt-4 md:pt-0 md:pl-4 group"
           >
             <CustomVisualSlot
               src="/images/founder-avatar.jpg"
@@ -63,7 +76,7 @@ export function StatsBar({ editionCount, venueCount }: { editionCount: number; v
               className="size-14 sm:size-16 shrink-0 rounded-full border-2 border-brand-amber/60 shadow-sm transition-transform group-hover:scale-105"
               imgClassName="object-cover object-top"
             />
-            <div className="flex flex-col">
+            <div className="flex flex-col text-center sm:text-left">
               <span className="text-[11px] font-bold uppercase tracking-wider text-charcoal-500">
                 Founded By
               </span>

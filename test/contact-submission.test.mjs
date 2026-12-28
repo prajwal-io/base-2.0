@@ -29,6 +29,7 @@ test("invalid fields and the honeypot stop before rate limiting or email deliver
 
   const invalid = await action({ status: "idle" }, makeForm({ email: "invalid" }));
   assert.equal(invalid.status, "error");
+  assert.equal((await action({ status: "idle" }, makeForm({ email: "a@example.com,evil" }))).status, "error");
 
   const bot = await action({ status: "idle" }, makeForm({ website: "https://spam.example" }));
   assert.equal(bot.status, "error");

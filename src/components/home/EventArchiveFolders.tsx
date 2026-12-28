@@ -140,7 +140,7 @@ const EAF_STYLES = `
 
 .eaf-all-link:focus-visible,
 .eaf-nav-btn:focus-visible,
-.eaf-dot:focus-visible,
+.eaf-page-button:focus-visible,
 .eaf-folder:focus-visible {
   outline: 2px solid #9a3412;
   outline-offset: 4px;
@@ -173,27 +173,30 @@ const EAF_STYLES = `
   transform: translateY(-1px);
 }
 
-.eaf-dots {
+.eaf-pages {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   margin-top: 22px;
 }
 
-.eaf-dot {
-  height: 6px;
-  width: 24px;
-  border-radius: 999px;
+.eaf-page-button {
+  min-height: 40px;
+  min-width: 38px;
   border: 0;
-  padding: 0;
-  background: rgba(52, 41, 31, 0.24);
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #62594f;
+  font: 700 13px var(--font-sans), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition: width 240ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease;
+  transition: color 180ms ease, border-color 180ms ease;
 }
 
-.eaf-dot[data-active="true"] {
-  width: 44px;
-  background: var(--eaf-orange);
+.eaf-page-button:hover,
+.eaf-page-button[data-active="true"] {
+  color: #8a3c1d;
+  border-bottom-color: #b95126;
 }
 
 .eaf-page-label {
@@ -326,15 +329,13 @@ const EAF_STYLES = `
     height: 44px;
   }
 
-  .eaf-dots {
+  .eaf-pages {
     margin-top: 8px;
   }
 
-  .eaf-dot {
-    height: 44px;
+  .eaf-page-button {
+    min-height: 44px;
     min-width: 44px;
-    border-block: 19px solid transparent;
-    background-clip: padding-box;
   }
 
   .eaf-stage {
@@ -347,7 +348,7 @@ const EAF_STYLES = `
 @media (prefers-reduced-motion: reduce) {
   .eaf-all-link,
   .eaf-nav-btn,
-  .eaf-dot,
+  .eaf-page-button,
   .eaf-folder-button,
   .eaf-folder-link {
     transition: none;
@@ -440,19 +441,24 @@ export default function EventArchiveFolders({ events, archiveHref }: EventArchiv
           </div>
 
           {totalPages > 1 && (
-            <div className="eaf-dots" role="group" aria-label="Archive deck pages">
-              {Array.from({ length: totalPages }).map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  aria-pressed={safePage === idx}
-                  aria-label={`View archive set ${idx + 1} of ${totalPages}`}
-                  data-active={safePage === idx ? "true" : "false"}
-                  className="eaf-dot"
-                  onClick={() => selectPage(idx)}
-                />
-              ))}
-              <span className="eaf-page-label">
+            <div className="eaf-pages" role="group" aria-label="Archive deck pages">
+              {Array.from({ length: totalPages }, (_, idx) => {
+                const pageLabel = String(idx + 1).padStart(2, "0");
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    aria-pressed={safePage === idx}
+                    aria-label={`View archive set ${pageLabel} of ${totalPages}`}
+                    data-active={safePage === idx ? "true" : "false"}
+                    className="eaf-page-button"
+                    onClick={() => selectPage(idx)}
+                  >
+                    {pageLabel}
+                  </button>
+                );
+              })}
+              <span className="eaf-page-label" aria-live="polite">
                 {safePage * PAGE_SIZE + 1}–{Math.min((safePage + 1) * PAGE_SIZE, events.length)} of{" "}
                 {events.length}
               </span>

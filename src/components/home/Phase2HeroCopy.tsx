@@ -11,10 +11,6 @@ export function Phase2HeroCopy({ editionCount, venueCount }: { editionCount: num
 
   return (
     <div className="relative mx-auto flex max-w-7xl flex-col items-center px-4 text-center sm:px-6">
-      <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-border-subtle bg-white/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-charcoal-700 sm:mb-5 sm:text-xs">
-        <span aria-hidden="true" className="size-2 rounded-full bg-brand-orange" />
-        Hyderabad · Student-led community
-      </span>
       <h1 className="mb-5 max-w-full font-display text-[clamp(2rem,7.4vw,4rem)] font-extrabold uppercase leading-[0.93] tracking-[-0.035em] text-charcoal-950 lg:text-[clamp(3.25rem,5.1vw,4.5rem)]">
         <span className="block overflow-hidden py-[0.02em]">
           <motion.span

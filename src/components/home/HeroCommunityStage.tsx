@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check, Plus } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { backtoBaseCrewArtwork as artwork } from "@/data/crewArtwork";
@@ -115,9 +115,13 @@ export function HeroCommunityStage({ variant }: { variant: CommunityStage }) {
 function HeroCharacter({ label, children }: { label: string; children: ReactNode }) {
   const [highlighted, setHighlighted] = useState(false);
   return (
-    <button type="button" aria-label={`Highlight the ${label}`} aria-pressed={highlighted} onClick={() => setHighlighted(!highlighted)}
-      className="hero-character h-full min-w-0 rounded-lg aria-pressed:ring-2 aria-pressed:ring-brand-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-orange">
+    <button type="button" aria-label={`Highlight the ${label}`} aria-pressed={highlighted} onClick={() => setHighlighted((value) => !value)}
+      className="hero-character relative h-full min-w-0 rounded-lg aria-pressed:[&>svg]:drop-shadow-[0_0_6px_#ea580c66] focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-orange">
       {children}
+      <span aria-hidden="true" className={`absolute left-1/2 top-full mt-2 hidden -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border px-3 py-1 text-xs font-semibold sm:inline-flex ${highlighted ? "border-brand-orange bg-brand-orange/10 text-brand-orange-ink" : "border-[#c88866]/55 bg-[#faf4eb] text-[#793822]"}`}>
+        The {label[0].toUpperCase() + label.slice(1)}
+        {highlighted ? <Check className="size-3" /> : <Plus className="size-3" />}
+      </span>
     </button>
   );
 }
@@ -144,7 +148,7 @@ function TakeTheFloor({ reduced }: { reduced: boolean }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduced ? 0 : 0.36, delay: reduced ? 0 : 1.05, ease: EASE }}
           >
-            <HeroCharacter label="founder">
+            <HeroCharacter label="connector">
               <CrewScene scene="founder" />
             </HeroCharacter>
           </motion.div>
@@ -177,17 +181,18 @@ function TakeTheFloor({ reduced }: { reduced: boolean }) {
             <div className="relative h-full min-w-0">
               <HeroCharacter label="creator"><CrewScene scene="creator" /></HeroCharacter>
               <span
-                className="hero-crew-star absolute right-[12%] top-[13%] size-3 bg-[#fff5da] [--crew-delay:-0.8s] [clip-path:polygon(50%_0,62%_37%,100%_50%,62%_63%,50%_100%,38%_63%,0_50%,38%_37%)]"
+                className="hero-crew-star pointer-events-none absolute right-[12%] top-[13%] size-3 bg-[#fff5da] [--crew-delay:-0.8s] [clip-path:polygon(50%_0,62%_37%,100%_50%,62%_63%,50%_100%,38%_63%,0_50%,38%_37%)]"
               />
               <span
-                className="hero-crew-star absolute right-[27%] top-[7%] size-2 bg-[#fff5da] [--crew-delay:-2.7s] [clip-path:polygon(50%_0,62%_37%,100%_50%,62%_63%,50%_100%,38%_63%,0_50%,38%_37%)]"
+                className="hero-crew-star pointer-events-none absolute right-[27%] top-[7%] size-2 bg-[#fff5da] [--crew-delay:-2.7s] [clip-path:polygon(50%_0,62%_37%,100%_50%,62%_63%,50%_100%,38%_63%,0_50%,38%_37%)]"
               />
             </div>
           </motion.div>
         </div>
       </div>
 
-      <figcaption className="mt-4 text-center">
+      <figcaption className="mt-4 text-center sm:mt-12">
+        <span className="block text-xs text-charcoal-700 sm:hidden">Select a character to highlight</span>
         <Link
           href="/editions/05"
           className="inline-flex min-h-11 items-center gap-2 rounded text-sm font-semibold text-[#843918] hover:text-brand-orange-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"

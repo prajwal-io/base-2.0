@@ -23,7 +23,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-1 flex-col bg-canvas-base selection:bg-brand-amber-light selection:text-amber-900">
       <main id="main-content" tabIndex={-1} className="flex-grow">
-        <HeroSection communityStage={<HeroCommunityStage variant="floor" />} editionCount={EDITION_COUNT} />
+        <HeroSection communityStage={<HeroCommunityStage variant="floor" />} editionCount={EDITION_COUNT} venueCount={VENUE_COUNT} />
         <StatsBar editionCount={EDITION_COUNT} venueCount={VENUE_COUNT} />
         <UpcomingEventsNote />
         <VenueStrip />

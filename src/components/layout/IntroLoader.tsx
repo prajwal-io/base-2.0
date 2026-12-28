@@ -22,7 +22,7 @@ export function IntroLoader({
     const timer = window.setTimeout(() => {
       const cssFallback = loaderRef.current && getComputedStyle(loaderRef.current).visibility === "hidden";
       onReady(Boolean(cssFallback));
-    }, reducedMotion ? 0 : 2160);
+    }, reducedMotion ? 0 : window.matchMedia("(max-width: 640px)").matches ? 350 : 900);
 
     return () => window.clearTimeout(timer);
   }, [onReady, phase]);
@@ -56,7 +56,7 @@ export function IntroLoader({
               alt=""
               width={977}
               height={178}
-              unoptimized
+      sizes="(max-width: 444px) 52vw, 230px"
               className="intro-loader__logo"
               priority
             />

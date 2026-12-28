@@ -29,7 +29,7 @@ export default function HomePage() {
         <VenueStrip />
         <EditorialLearnConnectGrow />
         <EventArchiveFolders
-          archiveHref="/events"
+          archiveHref="/editions"
           events={EDITIONS.slice().reverse().map((edition) => ({
             edition: `Edition ${edition.editionNumber}`,
             editionNumber: edition.editionNumber,
@@ -37,7 +37,7 @@ export default function HomePage() {
             date: edition.date,
             venue: edition.venue,
             speakerCount: edition.speakers.length,
-            href: `/events#edition-${edition.editionNumber}`,
+            href: `/editions/${edition.editionNumber}`,
             image: getEditionPhoto(edition.editionNumber)?.src,
           }))}
         />

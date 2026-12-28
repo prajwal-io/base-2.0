@@ -513,12 +513,12 @@ export default function EditorialLearnConnectGrow() {
                         hasEntered
                           ? {
                               y: {
-                                duration: 0.72,
+                                duration: 0.48,
                                 delay: idx * 0.11,
                                 ease: EDITORIAL_EASE,
                               },
                               skewY: {
-                                duration: 0.72,
+                                duration: 0.48,
                                 delay: idx * 0.11,
                                 ease: EDITORIAL_EASE,
                               },

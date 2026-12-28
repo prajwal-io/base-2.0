@@ -11,13 +11,13 @@ export function Phase2HeroCopy() {
 
   return (
     <div className="relative mx-auto flex max-w-5xl flex-col items-center px-4 text-center sm:px-6">
-      <h1 className="mb-5 max-w-5xl font-display text-[clamp(2rem,7.4vw,5rem)] font-black uppercase leading-[0.93] tracking-[-0.035em] text-charcoal-950">
+      <h1 className="mb-5 max-w-5xl font-display text-[clamp(2rem,7.4vw,5rem)] font-extrabold uppercase leading-[0.93] tracking-[-0.035em] text-charcoal-950">
         <span className="block overflow-hidden py-[0.02em]">
           <motion.span
             className="block"
             initial={reduceMotion ? false : { opacity: 0, y: "105%" }}
             animate={{ opacity: 1, y: "0%" }}
-            transition={{ duration: 0.42, delay: reduceMotion ? 0 : 0.04, ease: EASE }}
+            transition={{ duration: 0.42, delay: reduceMotion ? 0 : 0.15, ease: EASE }}
           >
             From campus to industry.
           </motion.span>
@@ -27,25 +27,25 @@ export function Phase2HeroCopy() {
             className="block text-brand-orange-ink"
             initial={reduceMotion ? false : { opacity: 0, y: "105%" }}
             animate={{ opacity: 1, y: "0%" }}
-            transition={{ duration: 0.42, delay: reduceMotion ? 0 : 0.09, ease: EASE }}
+            transition={{ duration: 0.42, delay: reduceMotion ? 0 : 0.27, ease: EASE }}
           >
             From learning to building.
           </motion.span>
         </span>
       </h1>
       <motion.p
-        className="mb-7 max-w-3xl text-base leading-relaxed text-charcoal-700 sm:text-lg"
-        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+        className="mb-7 max-w-xl text-balance text-base leading-relaxed text-charcoal-700 sm:text-lg"
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, delay: reduceMotion ? 0 : 0.1, ease: EASE }}
+        transition={{ duration: 0.35, ease: EASE }}
       >
-        A growing community connecting students, professionals, mentors, creators and industry leaders through practical learning, meaningful connections and real-world experiences.
+        A student-led community in Hyderabad where students, founders, creators and industry professionals learn, connect and build together.
       </motion.p>
       <motion.div
         className="flex flex-wrap items-center justify-center gap-3"
         initial={reduceMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, delay: reduceMotion ? 0 : 0.15, ease: EASE }}
+        transition={{ duration: 0.35, delay: reduceMotion ? 0 : 0.4, ease: EASE }}
       >
         <Link
           href="/connect"

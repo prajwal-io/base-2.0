@@ -11,6 +11,6 @@ components; it does not provide a browser-based CMS.
 
 ## Join applications
 
-The join form opens a prefilled Gmail draft addressed to
-`backtobase2025@gmail.com`. Applicants review and send the draft themselves; the
-site does not send or store application details.
+The join form prepares application details to copy into a Gmail or email draft
+addressed to `backtobase2025@gmail.com`. Applicants paste, review and send the
+draft themselves. The site does not send or store application details.

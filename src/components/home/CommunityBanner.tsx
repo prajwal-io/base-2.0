@@ -12,7 +12,7 @@ export function CommunityBanner() {
             <span className="text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-gray-400 mb-2">
               Built by students. Open to everyone.
             </span>
-            <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl lg:text-5xl uppercase tracking-tight">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl lg:text-5xl uppercase tracking-tight">
               More than an event. <span className="text-brand-cyan-bright">A movement.</span>
             </h2>
           </div>

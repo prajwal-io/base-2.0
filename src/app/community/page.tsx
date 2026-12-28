@@ -29,7 +29,7 @@ export default function CommunityPage() {
               </span>
               <div className="h-[1px] w-12 bg-charcoal-300" />
             </div>
-            <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-charcoal-950 mb-4">
+            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-charcoal-950 mb-4">
               Built by students.<br />
               <span className="text-brand-cyan">Open to everyone.</span>
             </h1>
@@ -58,7 +58,7 @@ export default function CommunityPage() {
               <span className="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-brand-orange-ink">
                 What guides us
               </span>
-              <h2 id="community-values-heading" className="font-display text-3xl font-black uppercase leading-tight tracking-tight text-charcoal-950 sm:text-4xl">
+              <h2 id="community-values-heading" className="font-display text-3xl font-extrabold uppercase leading-tight tracking-tight text-charcoal-950 sm:text-4xl">
                 Room to learn. <span className="text-brand-cyan">Space to share.</span>
               </h2>
             </div>
@@ -94,7 +94,7 @@ export default function CommunityPage() {
           {/* A community-first next step */}
           <div className="flex flex-col gap-5 border-t border-[#d5c8b9] py-8 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="font-display text-2xl font-black uppercase tracking-tight text-charcoal-950 sm:text-3xl">
+              <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-charcoal-950 sm:text-3xl">
                 Find your next conversation.
             </h2>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-charcoal-700 sm:text-base">

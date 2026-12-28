@@ -1,4 +1,5 @@
 import { createGmailComposeUrl, createMailtoComposeUrl } from "../data/contact";
+import { isValidEmail } from "./valid-email";
 
 const CONTACT_CATEGORIES = new Set(["general", "community", "mentor", "corporate", "institutional"]);
 const CONTACT_CATEGORY_LABELS = {
@@ -42,12 +43,12 @@ export function createContactSubmission({
       return typeof value === "string" ? value.trim() : "";
     };
 
-    const name = field("name");
+    const name = field("name").replace(/[\r\n]+/g, " ");
     const email = field("email");
     const message = field("message");
     const rawCategory = field("category");
     if (field("website") || !name || name.length > 100 ||
-      email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      !isValidEmail(email) ||
       !message || message.length > 2000 || (rawCategory && !CONTACT_CATEGORIES.has(rawCategory))) {
       return { status: "error", message: "Check your name, email address and message, then try again." };
     }

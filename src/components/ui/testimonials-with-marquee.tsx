@@ -53,7 +53,7 @@ export function TestimonialsSection({
             aria-controls="community-stories-track"
             aria-pressed={paused}
             onClick={() => setPaused((current) => !current)}
-            className="inline-flex min-h-11 items-center rounded-full border border-border-strong bg-white px-4 text-sm font-semibold text-charcoal-800 transition-colors hover:bg-canvas-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
+            className="hidden sm:inline-flex motion-reduce:hidden min-h-11 items-center rounded-full border border-border-strong bg-white px-4 text-sm font-semibold text-charcoal-800 transition-colors hover:bg-canvas-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
           >
             {paused ? "Resume motion" : "Pause & browse reviews"}
           </button>

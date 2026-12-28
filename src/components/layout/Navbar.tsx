@@ -52,7 +52,7 @@ export function Navbar({ introPhase = "complete" }: { introPhase?: "loading" | "
       alt="BacktoBase"
       width={977}
       height={178}
-      unoptimized
+      sizes="(max-width: 359px) 110px, (max-width: 639px) 126px, 154px"
       className="block h-auto w-[126px] max-[359px]:w-[110px] sm:w-[154px]"
       priority
     />
@@ -63,7 +63,7 @@ export function Navbar({ introPhase = "complete" }: { introPhase?: "loading" | "
       alt="BacktoBase"
       width={977}
       height={178}
-      unoptimized
+      sizes="(max-width: 359px) 110px, (max-width: 639px) 126px, 154px"
       className="block h-auto w-[154px]"
       priority
     />
@@ -113,9 +113,9 @@ export function Navbar({ introPhase = "complete" }: { introPhase?: "loading" | "
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-50 w-full pt-3 pb-2 px-4 sm:px-6 lg:px-8 pointer-events-none"
+      className="sticky top-0 bg-gradient-to-b from-canvas-base/95 via-canvas-base/75 to-transparent z-50 w-full pt-3 pb-2 px-4 sm:px-6 lg:px-8 pointer-events-none"
     >
-      <div className="relative mx-auto grid min-h-[54px] max-w-7xl grid-cols-[auto_minmax(0,1fr)] items-center pointer-events-auto min-[1024px]:grid-cols-[minmax(0,1fr)_auto_minmax(max-content,1fr)] min-[1024px]:gap-x-3">
+      <div className="relative mx-auto grid min-h-[54px] max-w-7xl grid-cols-[auto_minmax(0,1fr)] items-center [&>*]:pointer-events-auto min-[1024px]:grid-cols-[minmax(0,1fr)_auto_minmax(max-content,1fr)] min-[1024px]:gap-x-3">
         {/* Mobile-only logo pill (on desktop the logo lives inside the nav pill) */}
         <Link
           href="/"
@@ -160,7 +160,7 @@ export function Navbar({ introPhase = "complete" }: { introPhase?: "loading" | "
         <div className="col-start-2 flex items-center gap-2 justify-self-end sm:gap-3 min-[1024px]:col-start-3 min-[1024px]:row-start-1">
           <Link
             href="/connect"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand-dark-pill px-4 text-sm font-bold text-white shadow-sm transition-[background-color,transform] duration-150 hover:bg-brand-dark-pill-hover motion-safe:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 motion-reduce:transition-none sm:px-5"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand-dark-pill ring-2 ring-white/90 px-4 text-sm font-bold text-white shadow-sm transition-[background-color,transform] duration-150 hover:bg-brand-dark-pill-hover motion-safe:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 motion-reduce:transition-none sm:px-5"
           >
             <span className="hidden sm:inline">Join BacktoBase</span>
             <span className="sm:hidden">Join</span>

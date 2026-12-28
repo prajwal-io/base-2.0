@@ -16,6 +16,7 @@ pnpm dev
 pnpm typecheck
 pnpm lint
 pnpm test
+pnpm build
 ```
 
 See [event content and join application setup](docs/events-content.md) for

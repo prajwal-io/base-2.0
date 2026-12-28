@@ -14,6 +14,11 @@
   --color-border-subtle: #E8E3DA;
 }
 
+/* Frame Edition 08 below the captured fullscreen toolbar. */
+img:is([src*="/editions/08/photo.png"], [src*="%2Feditions%2F08%2Fphoto.png" i]) {
+  object-view-box: inset(8% 0 0);
+}
+
 @layer components {
   .intro-loader {
     position: fixed;
@@ -172,7 +177,11 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  :target {
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :target, :focus-visible {
     scroll-margin-top: 6.5rem;
   }
 
@@ -309,6 +318,13 @@
   scroll-snap-align: start;
 }
 
+@media (max-width: 639px) {
+  .testimonials-marquee-window { overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 1rem; }
+  .testimonials-marquee-window .testimonials-marquee-track { animation: none; transform: none; }
+  .testimonials-marquee-window .testimonials-marquee-group[aria-hidden="true"] { display: none; }
+  .testimonials-marquee-window .testimonials-marquee-group:not([aria-hidden="true"]) { padding-inline: 1rem; }
+  .testimonials-marquee-window .testimonials-marquee-group > a { scroll-snap-align: start; }
+}
 @keyframes testimonials-marquee {
   to { transform: translateX(-50%); }
 }
@@ -339,6 +355,15 @@
 
 @keyframes hero-crew-float {
   50% { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-character {
+    transform-origin: center bottom;
+    transition: transform 260ms ease;
+  }
+  .hero-character:hover, .hero-character:focus-visible { transform: translateY(-5px) rotate(-2deg); }
+  .hero-character:active { transform: translateY(-9px) scale(1.03); }
 }
 
 @keyframes hero-star-pulse {

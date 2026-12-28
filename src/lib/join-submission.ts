@@ -1,4 +1,5 @@
 import { createGmailComposeUrl, createMailtoComposeUrl } from "../data/contact";
+import { isValidEmail } from "./valid-email";
 
 export type JoinState =
   | { status: "idle" }
@@ -28,7 +29,7 @@ export function createJoinSubmission(checkRateLimit?: (ip: string) => Promise<bo
     );
 
     if (field("website") || !name || name.length > 120 || role.length > 120 ||
-      email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || interests.length > 5) {
+      !isValidEmail(email) || interests.length > 5) {
       return { status: "error", message: "Check your name and email address, then try again." };
     }
 

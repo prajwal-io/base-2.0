@@ -1811,7 +1811,7 @@ const DCF_CSS = `
 
 .dcf-crew-btn:hover .dcf-crew-hop,
 .dcf-crew-btn:focus-visible .dcf-crew-hop {
-  transform: translateY(-5px);
+  transform: translateY(-6px) rotate(-2deg);
 }
 
 .dcf-crew-btn[data-hopping="true"] .dcf-crew-hop {
@@ -2589,7 +2589,7 @@ export default function DoodleCrewFooter({
             ref={svgRef}
             className="dcf-svg"
             viewBox={`0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}`}
-            role="img"
+            role={interactive ? "group" : "img"}
             aria-label={`${wordmark}: meet the crew`}
             onPointerMove={handlePointerMove}
             onPointerLeave={handlePointerLeave}

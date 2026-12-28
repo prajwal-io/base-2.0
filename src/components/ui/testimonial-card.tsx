@@ -29,7 +29,7 @@ export function TestimonialCard({ author, text, href, className }: TestimonialCa
         <span aria-hidden="true" className="font-display text-5xl font-black leading-none text-brand-orange">
           “
         </span>
-        <p className="mt-3 font-serif text-base leading-relaxed text-charcoal-900 sm:text-lg">
+        <p className="mt-3 line-clamp-5 font-serif text-base leading-relaxed text-charcoal-900 sm:text-lg">
           {text}
         </p>
       </div>

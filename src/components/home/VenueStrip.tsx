@@ -63,7 +63,7 @@ const VENUE_LOGOS: VenueLogo[] = [
 
 export function VenueStrip() {
   return (
-    <section aria-labelledby="our-venues-heading" className="pb-10 pt-5 sm:pb-12 sm:pt-6">
+    <section aria-labelledby="our-venues-heading" className="pb-10 pt-6 sm:pb-12 sm:pt-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl bg-white/95 border border-border-subtle px-6 py-7 sm:px-10 sm:py-8">
           {/* Header Row */}
@@ -94,13 +94,13 @@ export function VenueStrip() {
           {/* Official venue logos in one responsive strip */}
           <ul
             aria-label="BacktoBase host venues"
-            className="mt-5 grid grid-cols-2 items-center gap-x-6 gap-y-5 sm:grid-cols-4 sm:gap-y-6 lg:grid-cols-7"
+            className="mt-5 flex flex-wrap items-center justify-center gap-y-5 sm:gap-y-6"
           >
             {VENUE_LOGOS.map((venue) => (
               <li
                 key={venue.name}
                 title={venue.name}
-                className="group flex min-h-14 items-center justify-center px-2 sm:min-h-16"
+                className="group flex w-1/2 sm:w-1/4 lg:w-[14.28%] min-h-14 items-center justify-center px-2 sm:min-h-16"
               >
                 <Image
                   src={venue.src}

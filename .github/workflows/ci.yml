@@ -25,3 +25,9 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      - name: Smoke test production server
+        run: |
+          pnpm exec next start -H 127.0.0.1 -p 3100 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          node scripts/smoke.mjs

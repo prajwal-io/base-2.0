@@ -32,7 +32,7 @@ export default function ContactPage() {
           <div className="mx-auto max-w-7xl">
             <div className="max-w-3xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-orange-ink">Start a conversation</p>
-              <h1 className="mt-3 font-display text-4xl font-black uppercase leading-[0.95] tracking-tight text-charcoal-950 sm:text-5xl lg:text-6xl">Good things begin with a hello.</h1>
+              <h1 className="mt-3 font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-charcoal-950 sm:text-5xl lg:text-6xl">Good things begin with a hello.</h1>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-charcoal-700 sm:text-lg">Questions, community support, mentor interest or a partnership idea — choose the topic that fits and the BacktoBase team will hear from you.</p>
             </div>
 

@@ -25,6 +25,9 @@ export default async function EditionPage({ params }: Props) {
   const { editionNumber } = await params;
   const edition = EDITIONS.find((item) => item.editionNumber === editionNumber);
   if (!edition) notFound();
+  const index = EDITIONS.findIndex((item) => item.editionNumber === editionNumber);
+  const previous = EDITIONS[index - 1];
+  const next = EDITIONS[index + 1];
   const photo = getEditionPhoto(edition.editionNumber);
   const relatedReviews = TESTIMONIALS.filter((review) => TESTIMONIAL_EDITIONS[review.slug]?.includes(editionNumber));
 
@@ -33,10 +36,10 @@ export default async function EditionPage({ params }: Props) {
       <article className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Link href="/editions" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-charcoal-700 hover:text-brand-orange-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"><ArrowLeft aria-hidden="true" className="size-4" />All editions</Link>
         <header className="mt-6 grid items-end gap-6 md:grid-cols-[1fr_auto]">
-          <div><p className="text-xs font-bold uppercase tracking-[.18em] text-brand-orange-ink">Edition {edition.editionNumber} · {edition.date}{edition.time ? ` · ${edition.time}` : ""}</p><h1 className="mt-3 font-display text-4xl font-black uppercase leading-[.98] tracking-[-.03em] text-charcoal-950 sm:text-6xl">{edition.title}</h1><p className="mt-4 text-lg text-charcoal-700">{edition.subtitle}</p></div>
+          <div><p className="text-xs font-bold uppercase tracking-[.18em] text-brand-orange-ink">Edition {edition.editionNumber} · {edition.date}{edition.time ? ` · ${edition.time}` : ""}</p><h1 className="mt-3 font-display text-4xl font-extrabold uppercase leading-[.98] tracking-[-.03em] text-charcoal-950 sm:text-6xl">{edition.title}</h1><p className="mt-4 text-lg text-charcoal-700">{edition.subtitle}</p></div>
           <p className="rounded-full border border-border-subtle bg-white px-4 py-2 text-sm font-semibold text-charcoal-800">{edition.venue} · {edition.location}</p>
         </header>
-        {photo && <figure className="mt-8 overflow-hidden rounded-3xl border border-border-subtle bg-white"><Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} quality={95} priority sizes={`(max-width: ${Math.min(photo.width, 1152)}px) 100vw, ${Math.min(photo.width, 1152)}px`} style={{ maxWidth: Math.min(photo.width, 1152) }} className="mx-auto max-h-[70vh] w-full object-contain" /></figure>}
+        {photo && <figure className="mt-8 overflow-hidden rounded-3xl border border-border-subtle bg-white"><Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} quality={95} priority sizes={`(max-width: ${Math.min(photo.width, 1152)}px) 100vw, ${Math.min(photo.width, 1152)}px`} style={{ maxWidth: Math.min(photo.width, 1152) }} className="mx-auto max-h-[70vh] w-full object-contain" /><figcaption className="px-5 py-3 text-sm text-charcoal-700">Edition {edition.editionNumber} · {edition.title} · {edition.date}</figcaption></figure>}
         <div className="mt-10 grid gap-10 lg:grid-cols-[1.2fr_.8fr]">
           <section aria-labelledby="edition-about"><p className="text-xs font-bold uppercase tracking-[.18em] text-brand-orange-ink">{edition.theme}</p><h2 id="edition-about" className="mt-2 font-display text-2xl font-extrabold text-charcoal-950">About this edition</h2><p className="mt-4 max-w-3xl text-base leading-7 text-charcoal-700">{edition.overview}</p>
             {edition.highlights?.length ? <><h3 className="mt-8 font-display text-xl font-bold text-charcoal-950">Highlights</h3><ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-charcoal-700">{edition.highlights.map((item) => <li key={item}>{item}</li>)}</ul></> : null}
@@ -49,7 +52,8 @@ export default async function EditionPage({ params }: Props) {
           {edition.organizers?.length ? <div><h2 className="font-display text-xl font-bold text-charcoal-950">Organizers</h2><ul className="mt-2 space-y-1 text-sm text-charcoal-700">{edition.organizers.map((name) => <li key={name}>{name}</li>)}</ul></div> : null}
         </section>}
         {relatedReviews.length > 0 && <section className="mt-10" aria-labelledby="edition-reviews"><h2 id="edition-reviews" className="font-display text-2xl font-extrabold text-charcoal-950">Community reflections</h2><div className="mt-4 grid gap-4 sm:grid-cols-2">{relatedReviews.map((review) => <article key={review.slug} className="rounded-2xl border border-border-subtle bg-white p-5"><blockquote className="font-serif text-base leading-relaxed text-charcoal-900">“{review.quote}”</blockquote><p className="mt-4 text-sm font-semibold text-charcoal-950">{review.author} <span className="font-normal text-charcoal-600">· {review.role}</span></p><Link href={`/testimonials/${review.slug}`} className="mt-3 inline-flex min-h-10 items-center text-sm font-semibold text-brand-orange-ink underline underline-offset-4">Read full story</Link></article>)}</div></section>}
-        <Link href="/highlights" className="mt-12 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand-orange-ink underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">See community highlights<ArrowUpRight aria-hidden="true" className="size-4" /></Link>
+        <nav aria-label="Other editions" className="mt-12 flex flex-wrap justify-between gap-4 border-t border-border-subtle pt-6">{previous && <Link href={`/editions/${previous.editionNumber}`} className="min-h-11 text-sm font-semibold text-brand-orange-ink">← Previous · Edition {previous.editionNumber}</Link>}{next && <Link href={`/editions/${next.editionNumber}`} className="ml-auto min-h-11 text-sm font-semibold text-brand-orange-ink">Next · Edition {next.editionNumber} →</Link>}</nav>
+        <Link href="/highlights" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand-orange-ink underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">See community highlights<ArrowUpRight aria-hidden="true" className="size-4" /></Link>
       </article>
     </main>
     <Footer />

@@ -47,7 +47,7 @@ export function MemberStories() {
                 </span>
                 <h2
                   id="founder-spotlight-title"
-                  className="mb-2 font-display text-2xl font-black text-charcoal-950 sm:text-3xl tracking-tight"
+                  className="mb-2 font-display text-3xl font-extrabold text-charcoal-950 sm:text-4xl tracking-tight"
                 >
                   <Link href="/founder" className="hover:text-brand-orange-ink transition-colors">
                     {FOUNDER_PROFILE.name}
@@ -62,7 +62,7 @@ export function MemberStories() {
                   href="/founder"
                   className="group inline-flex items-center gap-1.5 text-xs font-bold text-brand-orange-ink hover:text-brand-orange-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange sm:text-sm"
                 >
-                  <span>Meet the Founder &amp; View Full Bio</span>
+                  <span>Meet the founder</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
